@@ -28,9 +28,9 @@ python scripts/run.py auth_manager.py setup
 # Ask: "What does this notebook contain?"
 # Ask: "What topics should I tag it with?"
 python scripts/run.py notebook_manager.py add \
-  --url "https://notebooklm.google.com/notebook/..." \
+  --url "https://notebook.google.com/notebook/..." \
   --name "User provided name" \
-  --description "User provided description" \  # NEVER GUESS!
+  --description "User provided description" \
   --topics "user,provided,topics"  # NEVER GUESS!
 ```
 
@@ -262,24 +262,33 @@ def check_api_usage(api_endpoint):
 ### Workflow 1: User Sends NotebookLM URL
 
 ```python
-# 1. Detect URL in message
-if "notebooklm.google.com" in user_message:
-    url = extract_url(user_message)
+# Pseudocode with scripts/ on the Python import path.
+from re import fullmatch
+from shlex import join
+from urllib.parse import urlparse
+from config import is_notebook_url
+from notebook_manager import NotebookLibrary
 
-    # 2. Check if in library
-    notebooks = run("notebook_manager.py list")
-
-    if url not in notebooks:
+# 1. Check the extracted link on either the current or legacy host.
+url = extract_url(user_message)
+link = urlparse(url or "")
+if (link.scheme == "https" and is_notebook_url(url)
+        and fullmatch(r"/notebook/[^/]+", link.path)):
+    # 2. Match the notebook ID even if the saved link uses the other host.
+    notebooks = NotebookLibrary().list_notebooks()
+    if not any(is_notebook_url(nb["url"]) and urlparse(nb["url"]).path == link.path
+               for nb in notebooks):
         # 3. ASK USER FOR METADATA (CRITICAL!)
         name = ask_user("What should I call this notebook?")
         description = ask_user("What does this notebook contain?")
         topics = ask_user("What topics does it cover?")
 
         # 4. Add with user-provided info
-        run(f"notebook_manager.py add --url {url} --name '{name}' --description '{description}' --topics '{topics}'")
+        run(join(["notebook_manager.py", "add", "--url", url, "--name", name,
+                  "--description", description, "--topics", topics]))
 
     # 5. Use the notebook
-    answer = run(f"ask_question.py --question '{user_question}'")
+    answer = run(join(["ask_question.py", "--notebook-url", url, "--question", user_question]))
 ```
 
 ### Workflow 2: Research Task

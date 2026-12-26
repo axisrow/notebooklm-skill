@@ -110,13 +110,15 @@ Claude will list your available skills including NotebookLM.
 
 ### 3. Create your knowledge base
 
-Go to [notebooklm.google.com](https://notebooklm.google.com) → Create notebook → Upload your docs:
+Go to [notebook.google.com](https://notebook.google.com) → Create notebook → Upload your docs:
 - 📄 PDFs, Google Docs, markdown files
 - 🔗 Websites, GitHub repos
 - 🎥 YouTube videos
 - 📚 Multiple sources per notebook
 
 Share: **⚙️ Share → Anyone with link → Copy**
+
+Saved links on the legacy host `notebooklm.google.com` redirect to `notebook.google.com`. You can keep your existing library entries.
 
 ### 4. Add to your library
 
