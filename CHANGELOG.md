@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Sign-in and documentation now use `notebook.google.com`. The shared URL check also accepts saved links on the legacy host `notebooklm.google.com`, which redirects to the current host.
+
+### Pending
+- Use the shared URL check in `browser_session.py` to reject redirects to `/login` (#2).
+- Add test infrastructure and unit tests for `is_notebook_url()` (#3).
+
 ## [1.3.0] - 2025-11-21
 
 ### Added

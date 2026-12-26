@@ -145,8 +145,9 @@ python scripts/run.py notebook_manager.py search --query "keyword"
 
 # Add notebook if missing
 python scripts/run.py notebook_manager.py add \
-  --url "https://notebooklm.google.com/..." \
+  --url "https://notebook.google.com/notebook/..." \
   --name "Name" \
+  --description "What it contains" \
   --topics "topics"
 ```
 
@@ -203,7 +204,7 @@ python3.8 scripts/run.py auth_manager.py status
 export TIMEOUT_SECONDS=60
 
 # Check connectivity
-ping notebooklm.google.com
+ping notebook.google.com
 
 # Use proxy if needed
 export HTTP_PROXY=http://proxy:port
