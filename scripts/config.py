@@ -61,6 +61,8 @@ RESPONSE_SELECTORS = [
     "[data-message-author='assistant']",
 ]
 
+THINKING_SELECTOR = "div.thinking-message"
+
 # Browser Configuration
 BROWSER_ARGS = [
     '--disable-blink-features=AutomationControlled',  # Patches navigator.webdriver
