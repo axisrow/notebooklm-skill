@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Import config directly: scripts/__init__.py bootstraps a venv and Chromium.
+pythonpath = ["scripts"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+# Limit exceptions for existing lint failures to the affected scripts.
+[tool.ruff.lint.per-file-ignores]
+"scripts/ask_question.py" = ["E722"]
+"scripts/auth_manager.py" = ["F541"]
+"scripts/browser_session.py" = ["F401", "F541"]
+"scripts/browser_utils.py" = ["E722", "F401"]
+"scripts/cleanup_manager.py" = ["F401", "F541"]
+"scripts/notebook_manager.py" = ["F401"]
+"scripts/setup_environment.py" = ["F541", "F841"]
