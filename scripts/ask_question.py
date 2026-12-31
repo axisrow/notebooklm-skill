@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from auth_manager import AuthManager
 from notebook_manager import NotebookLibrary
-from config import QUERY_INPUT_SELECTORS, RESPONSE_SELECTORS, is_notebook_url
+from config import QUERY_INPUT_SELECTORS, RESPONSE_SELECTORS, THINKING_SELECTOR, is_notebook_url
 from browser_utils import BrowserFactory, StealthUtils
 
 
@@ -124,7 +124,7 @@ def ask_notebooklm(question: str, notebook_url: str, headless: bool = True) -> s
         while time.time() < deadline:
             # Check if NotebookLM is still thinking (most reliable indicator)
             try:
-                thinking_element = page.query_selector('div.thinking-message')
+                thinking_element = page.query_selector(THINKING_SELECTOR)
                 if thinking_element and thinking_element.is_visible():
                     time.sleep(1)
                     continue
